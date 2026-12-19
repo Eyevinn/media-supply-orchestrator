@@ -6,7 +6,7 @@
 
 ![Solution Overview](./open_media_supply.png)
 
-A solution for content preparation for Video On Demand (VOD) streaming fully based on open web services in [Eyevinn Open Source Cloud](https://www.osaas.io). An open web service is based on open source giving you the option to host this entire solution in your own premises or cloud infrastructure. This solution features:
+A solution for content preparation for Video On Demand (VOD) streaming fully based on open web services in [Eyevinn Open Source Cloud](https://www.liivo.ai/). An open web service is based on open source giving you the option to host this entire solution in your own premises or cloud infrastructure. This solution features:
 
 - Automatic generation of subtitles.
 - Transcoding and creating VOD package for streaming in HLS and MPEG-DASH.
@@ -16,7 +16,7 @@ This repository contains the media supply chain orchestrator that will drive thi
 
 ## Requirements
 
-- An [Eyevinn Open Source Cloud account](https://app.osaas.io) on Professional plan.
+- An [Eyevinn Open Source Cloud account](https://cloud.liivo.ai/) on Professional plan.
 - [NodeJS 20+ installed](https://nodejs.org/en/download).
 - [Minio CLI installed](https://min.io/docs/minio/linux/reference/minio-mc.html).
 - An OpenAI account and [OpenAI API access](https://platform.openai.com/docs/overview) (for automatic subtitling).
@@ -48,7 +48,7 @@ Obtain your OSC Access Token (your personal access token) from the web console i
 
 ### Create MinIO server
 
-Navigate to the [MinIO service](https://app.osaas.io/dashboard/service/minio-minio) in Open Source Cloud web console and create a service secret called `rootpassword` storing the password for the MinIO root user. It needs to be a mix of lowercase and uppercase and contain a number.
+Navigate to the [MinIO service](https://www.liivo.ai/service/minio-minio.html) in Open Source Cloud web console and create a service secret called `rootpassword` storing the password for the MinIO root user. It needs to be a mix of lowercase and uppercase and contain a number.
 
 Create a MinIO server for the storage buckets we will use.
 
@@ -80,7 +80,7 @@ Now we can create three buckets we will need.
 
 ### Create Subtitle Generator
 
-Navigate to the [Subtitle Generator service](https://app.osaas.io/dashboard/service/eyevinn-auto-subtitles) in Open Source Cloud web console and create the following secrets:
+Navigate to the [Subtitle Generator service](https://www.liivo.ai/service/eyevinn-auto-subtitles.html) in Open Source Cloud web console and create the following secrets:
 
 - `openaikey` - Your OpenAI API key
 - `miniopwd` - `<minio-root-password>`
@@ -103,7 +103,7 @@ Instance created:
 
 ### Create SVT Encore transcoder queue
 
-Navigate to the [SVT Encore service](https://app.osaas.io/dashboard/service/encore) in Open Source web console and create the following secret:
+Navigate to the [SVT Encore service](https://www.liivo.ai/service/encore.html) in Open Source web console and create the following secret:
 
 - `miniopwd` - `<minio-root-password>`
 
@@ -124,7 +124,7 @@ Instance created:
 
 ### Configure Shaka Packager
 
-Navigate to the [Shaka Packager service](https://app.osaas.io/dashboard/service/eyevinn-shaka-packager-s3) in web console and create the following secret:
+Navigate to the [Shaka Packager service](https://www.liivo.ai/service/eyevinn-shaka-packager-s3.html) in web console and create the following secret:
 
 - `miniopwd` - `<minio-root-password>`
 
@@ -184,7 +184,7 @@ WORKFLOW_DEFINITION_URL=https://raw.githubusercontent.com/Eyevinn/media-supply-o
 
 For deployment of this repository you need to first create a GitHub personal access token. Follow the instructions in this [guide](https://docs.osaas.io/osaas.wiki/Service%3A-Web-Runner.html) to create it.
 
-Navigate to the [Web Runner service](https://app.osaas.io/dashboard/service/eyevinn-web-runner) in Open Source Cloud web console and create a service secret `ghtoken` to store the GitHub personal access token and another service secret `osctoken` for your OSC personal access token.
+Navigate to the [Web Runner service](https://www.liivo.ai/service/eyevinn-web-runner.html) in Open Source Cloud web console and create a service secret `ghtoken` to store the GitHub personal access token and another service secret `osctoken` for your OSC personal access token.
 
 ```bash
 % npx -y @osaas/cli create eyevinn-web-runner mediasupply \
@@ -276,7 +276,7 @@ Read our blogs and articles here:
 
 - [Developer blogs](https://dev.to/video)
 - [Medium](https://eyevinntechnology.medium.com)
-- [OSC](https://www.osaas.io)
+- [OSC](https://www.liivo.ai/)
 - [LinkedIn](https://www.linkedin.com/company/eyevinn/)
 
 Want to know more about Eyevinn, contact us at info@eyevinn.se!
